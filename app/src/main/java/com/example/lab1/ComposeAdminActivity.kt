@@ -13,7 +13,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.*
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -174,24 +175,24 @@ fun AdminScreen(
                             // Добавляем тестовых пользователей
                             val testUsers = listOf(
                                 User(
-                                    login = "test1@example.com",
-                                    password = "password123",
+                                    login = "test1@",
+                                    password = "password",
                                     name = "Тестовый Пользователь 1",
                                     birthDate = "01.01.1990",
                                     gender = "Мужской",
                                     isAdmin = false
                                 ),
                                 User(
-                                    login = "test2@example.com",
-                                    password = "password123",
+                                    login = "test2@",
+                                    password = "password",
                                     name = "Тестовая Пользователь 2",
                                     birthDate = "15.05.1995",
                                     gender = "Женский",
                                     isAdmin = false
                                 ),
                                 User(
-                                    login = "admin_test@example.com",
-                                    password = "admin123",
+                                    login = "admin@",
+                                    password = "admin",
                                     name = "Тестовый Администратор",
                                     birthDate = "10.10.1985",
                                     gender = "Мужской",
@@ -208,11 +209,6 @@ fun AdminScreen(
                             }
 
                             withContext(Dispatchers.Main) {
-                                Toast.makeText(
-                                    context,
-                                    "Добавлено $addedCount тестовых пользователей",
-                                    Toast.LENGTH_LONG
-                                ).show()
                                 loadUsers()
                             }
                         }
@@ -288,11 +284,6 @@ fun AdminScreen(
                                 }
                                 withContext(Dispatchers.Main) {
                                     if (success) {
-                                        Toast.makeText(
-                                            context,
-                                            "Пользователь удален",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
                                         loadUsers()
                                     } else {
                                         Toast.makeText(
@@ -423,8 +414,8 @@ fun UserListItem(
                 onClick = onDelete,
                 modifier = Modifier.size(48.dp)
             ) {
-                androidx.compose.material3.Icon(
-                    imageVector = androidx.compose.material.icons.Icons.Default.Delete,
+                Icon(
+                    imageVector = androidx.compose.material.icons.Icons.Default.Close,
                     contentDescription = "Удалить",
                     tint = Color.Red
                 )
